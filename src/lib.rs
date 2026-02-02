@@ -10,7 +10,7 @@ pub fn rand_f64() -> Result<f64, String> {
 
     let mut buf = [0u8; 8];
     file.read_exact(&mut buf)
-    .expect("failed to read randomness");
+        .expect("failed to read randomness");
 
     let bits = u64::from_ne_bytes(buf);
 
@@ -33,7 +33,7 @@ pub fn rand_f32() -> Result<f32, String> {
 
     let mut buf = [0u8; 4];
     file.read_exact(&mut buf)
-    .expect("failed to read randomness");
+        .expect("failed to read randomness");
 
     let bits = u32::from_ne_bytes(buf);
 
