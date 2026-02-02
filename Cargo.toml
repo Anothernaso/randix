@@ -1,0 +1,13 @@
+[package]
+name = "randix"
+version = "0.1.0"
+authors = ["Anatnaso <antondev@kuthy.com>"]
+edition = "2024"
+description = "A minimal random number generator for Rust."
+license = "MIT"
+repository = "https://github.com/Anothernaso/randix"
+homepage = "https://github.com/Anothernaso/randix"
+keywords = ["random", "rng"]
+categories = ["os"]
+
+[dependencies]
