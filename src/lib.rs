@@ -1,16 +1,9 @@
-use std::fs::File;
-use std::io::Read;
+use crate::urand::read_urand;
+
+pub mod urand;
 
 pub fn rand_f64() -> Result<f64, String> {
-    let file = File::open("/dev/urandom");
-    if file.is_err() {
-        return Err("failed to open /dev/urandom".to_string());
-    }
-    let mut file = file.unwrap();
-
-    let mut buf = [0u8; 8];
-    file.read_exact(&mut buf)
-        .expect("failed to read randomness");
+    let buf = read_urand::<8>()?;
 
     let bits = u64::from_ne_bytes(buf);
 
@@ -25,15 +18,7 @@ pub fn rand_range_f64(min: f64, max: f64) -> Result<f64, String> {
 }
 
 pub fn rand_f32() -> Result<f32, String> {
-    let file = File::open("/dev/urandom");
-    if file.is_err() {
-        return Err("failed to open /dev/urandom".to_string());
-    }
-    let mut file = file.unwrap();
-
-    let mut buf = [0u8; 4];
-    file.read_exact(&mut buf)
-        .expect("failed to read randomness");
+    let buf = read_urand::<4>()?;
 
     let bits = u32::from_ne_bytes(buf);
 
