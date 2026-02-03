@@ -1,6 +1,6 @@
 [package]
 name = "randix"
-version = "0.3.1"
+version = "0.3.2"
 authors = ["Anatnaso <antondev@kuthy.com>"]
 edition = "2024"
 description = "A minimal random number generator for Rust."
